@@ -65,12 +65,15 @@ One skill, `working-rules`:
   [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), which
   is based on [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876).
   That repository declares MIT in its skill frontmatter and has no LICENSE file.
+- **Ask before acting.** "Can you…?" gets an answer, not a change. A job trigger, a threshold, or a
+  scope gets a question.
+
 
 ## Always on
 
 Claude loads a skill only when it decides the skill fits, and it does not always decide that. So a
 hook injects the rules into every session with `SessionStart` and into every subagent with
-`SubagentStart`. The price is about 1.2k tokens each time.
+`SubagentStart`. The price is about 1.3k tokens each time.
 
 See exactly what Claude receives:
 
@@ -98,6 +101,16 @@ Install it from the Claude Code prompt:
 The plugin is a mod: TypeScript hooks in `mods/usage-status/hooks/register.tsx`. CI runs its tests
 with `claude plugin test mods/usage-status`.
 
+## Trunk workflow
+
+A third plugin, `trunk-workflow`, is for people who work alone on main. When Claude commits or
+pushes, it stays on main unless you ask for a branch or a PR. It also skips mutation tests unless
+you ask for them. It does not fit a team that works with PRs, so it is a separate install:
+
+```
+/plugin install trunk-workflow --marketplace mrtnzlml/skills
+```
+
 ## Testimonials
 
 > Thank you for this, the change of the conversation effectiveness is quite drastic. I have to ask for elaborations and explanations quite a bit more as opposed to sifting through bulk. It's like it turned into smug knowitall vs gullible mentor it was previously. It feels more dangerous somehow as its always sure about itself 😄
@@ -107,7 +120,15 @@ with `claude plugin test mods/usage-status`.
 ## Contributing
 
 Open an issue or a PR. A new rule needs an eval case that shows a difference with and without the
-plugin, and `bash scripts/check.sh` must pass.
+plugin, and `bash scripts/check.sh` must pass. Run the evals with:
+
+```sh
+claude plugin eval . --scaffold --allow-tools Write Edit Bash
+```
+
+This also runs the cases in `plugins/*/evals`, each against its own plugin.
+
+The git cases need Xcode on macOS, because the eval sandbox blocks the Command Line Tools git.
 
 ## License
 

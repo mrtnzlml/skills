@@ -3,6 +3,7 @@
   "owner": { "name": "mrtnzlml" },
   "plugins": [
     { "name": "mrtnzlml-skills", "source": "./" },
-    { "name": "usage-status", "source": "./mods/usage-status" }
+    { "name": "usage-status", "source": "./mods/usage-status" },
+    { "name": "trunk-workflow", "source": "./plugins/trunk-workflow" }
   ]
 }

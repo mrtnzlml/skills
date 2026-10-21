@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/check.sh
+      - run: bash scripts/check-test.sh
 
   # The plugin commands need a login even though they call no model.
   mod:
@@ -30,19 +31,28 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate .
       - run: claude plugin validate mods/usage-status
+      - run: claude plugin validate plugins/trunk-workflow
       - run: claude plugin test mods/usage-status
 
   eval:
     needs: check
+    # --scaffold runs case scripts as the runner user, next to the OAuth token.
+    # Fork PRs get no secrets anyway; this keeps their scripts from running.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install -g @anthropic-ai/claude-code
+      # The eval sandbox confines the agent's Bash with bubblewrap on Linux.
+      - run: sudo apt-get update && sudo apt-get install -y bubblewrap socat
       # --threshold 0 reports failing cases without failing the job.
+      # --scaffold builds the scratch repos that the git cases need, and the
+      # agent needs Bash, Write and Edit to act on them. The run also covers
+      # plugins/*/evals, each against its own plugin.
       # Without a pinned model, CI runs cost half as much and scored lower than
       # local runs. Pin the model so CI scores compare with evals/snapshot.md.
       - name: Run evals
@@ -50,6 +60,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           claude plugin eval . --trust-plugin --no-publish \
+            --scaffold --allow-tools Write Edit Bash \
             --model claude-opus-5-5 \
             --runs "${{ inputs.runs || '10' }}" -j 4 --threshold 0 \
             --output-dir evals/results/ci

@@ -1,0 +1,9 @@
+{
+  "name": "trunk-workflow",
+  "version": "0.1.0",
+  "description": "Commits and pushes to main instead of feature branches, and skips mutation tests locally",
+  "author": {
+    "name": "mrtnzlml"
+  },
+  "repository": "https://github.com/mrtnzlml/skills"
+}

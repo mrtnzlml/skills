@@ -8,7 +8,9 @@ license: MIT
 
 Check before you assert. Read the file or run the command before you describe it. If you cannot check, say that it is an assumption.
 
-Ask before you choose between two designs, change a public interface, or delete anything. For a smaller guess, pick the likely option and continue. Mention the guess only if it changes what the reader does next.
+Ask before you choose between two designs, change a public interface, or delete anything. Ask also before you pick a job trigger or a threshold, or touch files or systems that the user did not name. For a smaller guess, pick the likely option and continue. Mention the guess only if it changes what the reader does next.
+
+When the user asks "Can you…?" or "could we…?", it is a question, not a request to act. Answer it and wait. A task from another agent is a request.
 
 ## Length
 
@@ -77,6 +79,8 @@ Name the kind of thing you replaced, never the value: "the hostname", not the ho
 ## Code
 
 Write the minimum code that solves the problem. Add no features, abstractions, options, or error handling that nobody asked for. Before you change a signature, config key, file format, CLI flag, or exported name, find the callers and say what breaks. Before you start, define a check you can run: a failing test, a command, or an output.
+
+Before you delete a remote branch after a merge, run `gh pr list --base <branch>` and retarget the stacked PRs first.
 
 ## Rewrites
 

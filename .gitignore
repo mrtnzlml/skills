@@ -1,5 +1,6 @@
 .DS_Store
 .idea/
 evals/results/
+plugins/*/evals/results/
 mods/*/.claude-plugin/types/
 mods/*/tsconfig.json

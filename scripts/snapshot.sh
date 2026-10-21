@@ -22,14 +22,14 @@ else
 fi
 
 if [[ -z "${result:-}" || ! -f "$result" ]]; then
-  echo "snapshot.sh: no eval result found, run 'claude plugin eval .' first" >&2
+  echo "snapshot.sh: no eval result found, run the eval command in the README first" >&2
   exit 1
 fi
 
 {
   echo "# Eval snapshot"
   echo
-  echo "The newest \`claude plugin eval .\` run, distilled. Regenerate with"
+  echo "The newest eval run, distilled. Regenerate with"
   echo "\`scripts/snapshot.sh\`. A delta of zero means the model already behaves"
   echo "that way and the rule changes nothing."
   echo
