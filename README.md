@@ -56,7 +56,26 @@ claude --plugin-dir ./skills
 
 ## What is inside
 
-One skill, `working-rules`:
+This repository is a plugin marketplace with three plugins. Each one installs on its own.
+
+| Plugin | What it does | Who it is for |
+| --- | --- | --- |
+| `mrtnzlml-skills` | Rules that keep Claude's answers short and plain | Everyone. This is the main plugin. |
+| `usage-status` | A row above the prompt with your usage and rate limits | Everyone who wants to see their limits |
+| `trunk-workflow` | Commits and pushes to main instead of feature branches | People who work alone on main |
+
+Add the marketplace once, then install the plugins you want from the Claude Code prompt:
+
+```
+/plugin marketplace add mrtnzlml/skills
+/plugin install mrtnzlml-skills --marketplace mrtnzlml/skills
+/plugin install usage-status --marketplace mrtnzlml/skills
+/plugin install trunk-workflow --marketplace mrtnzlml/skills
+```
+
+### mrtnzlml-skills
+
+One skill, `working-rules`, with these rules:
 
 - **Length limits** for every kind of output: replies, task reports, reviews, commits, PRs.
 - **Plain English** for readers whose first language is not English. No idioms, no jargon.
@@ -68,12 +87,9 @@ One skill, `working-rules`:
 - **Ask before acting.** "Can you…?" gets an answer, not a change. A job trigger, a threshold, or a
   scope gets a question.
 
-
-## Always on
-
-Claude loads a skill only when it decides the skill fits, and it does not always decide that. So a
-hook injects the rules into every session with `SessionStart` and into every subagent with
-`SubagentStart`. The price is about 1.3k tokens each time.
+The rules are always on. Claude loads a skill only when it decides the skill fits, and it does not
+always decide that. So a hook injects the rules into every session with `SessionStart` and into
+every subagent with `SubagentStart`. The price is about 1.3k tokens each time.
 
 See exactly what Claude receives:
 
@@ -81,10 +97,10 @@ See exactly what Claude receives:
 bash hooks-handlers/inject-skills.sh | jq -r .hookSpecificOutput.additionalContext
 ```
 
-## Usage band
+### usage-status
 
-A second plugin, `usage-status`, shows your usage in one row above the prompt: the model, the
-effort, the folder, the context fill, and the 5-hour and 7-day rate limits.
+The plugin shows your usage in one row above the prompt: the model, the effort, the folder, the
+context fill, and the 5-hour and 7-day rate limits.
 
 <img src="assets/usage-band.svg" alt="Claude Code with the usage band above the prompt, with a pace marker in each rate-limit bar" width="894">
 
@@ -92,24 +108,16 @@ The white marker in a bar shows where steady use would be now. The bar is green 
 pace, yellow up to 20 points ahead, and red when it is more than 20 points ahead or 90% used. If the
 row does not fit, the rate limits move to a second row.
 
-Install it from the Claude Code prompt:
-
-```
-/plugin install usage-status --marketplace mrtnzlml/skills
-```
-
 The plugin is a mod: TypeScript hooks in `mods/usage-status/hooks/register.tsx`. CI runs its tests
 with `claude plugin test mods/usage-status`.
 
-## Trunk workflow
+### trunk-workflow
 
-A third plugin, `trunk-workflow`, is for people who work alone on main. When Claude commits or
-pushes, it stays on main unless you ask for a branch or a PR. It also skips mutation tests unless
-you ask for them. It does not fit a team that works with PRs, so it is a separate install:
+One skill, `trunk-workflow`. When Claude commits or pushes, it stays on main unless you ask for a
+branch or a PR. It also skips mutation tests unless you ask for them.
 
-```
-/plugin install trunk-workflow --marketplace mrtnzlml/skills
-```
+The skill is not always on. Claude loads it when it commits, pushes, creates a branch, or picks
+tests to run. It is a separate plugin because it does not fit a team that works with PRs.
 
 ## Testimonials
 
