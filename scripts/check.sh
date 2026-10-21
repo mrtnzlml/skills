@@ -174,13 +174,13 @@ echo
 echo "ci"
 
 # The eval job runs scaffolds as the runner user and the agent's Bash with the
-# OAuth token in reach. Only branches of this repository may trigger it, and the
-# sandbox needs bubblewrap on Linux.
+# OAuth token in reach, and every run spends credits. Only a manual dispatch may
+# trigger it, and the sandbox needs bubblewrap on Linux.
 workflow="$root/.github/workflows/evals.yml"
-if grep -qF "github.event.pull_request.head.repo.full_name == github.repository" "$workflow"; then
-  pass "eval job skips pull requests from forks"
+if grep -qF "if: github.event_name == 'workflow_dispatch'" "$workflow"; then
+  pass "eval job runs only on manual dispatch"
 else
-  bad "eval job runs scaffolds for pull requests from forks"
+  bad "eval job runs without a manual dispatch"
 fi
 if grep -q "apt-get install.*bubblewrap" "$workflow"; then
   pass "eval job installs bubblewrap"

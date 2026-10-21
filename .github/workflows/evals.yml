@@ -8,7 +8,7 @@ on:
     inputs:
       runs:
         description: Runs per case per arm
-        default: "10"
+        default: "5"
 
 jobs:
   check:
@@ -36,9 +36,10 @@ jobs:
 
   eval:
     needs: check
-    # --scaffold runs case scripts as the runner user, next to the OAuth token.
-    # Fork PRs get no secrets anyway; this keeps their scripts from running.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # A full run is 20 cases x 2 arms x the runs on Opus, so it runs only when
+    # started by hand. This also keeps fork PRs from running scaffold scripts
+    # next to the OAuth token.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -62,7 +63,7 @@ jobs:
           claude plugin eval . --trust-plugin --no-publish \
             --scaffold --allow-tools Write Edit Bash \
             --model claude-opus-5-5 \
-            --runs "${{ inputs.runs || '10' }}" -j 4 --threshold 0 \
+            --runs "${{ inputs.runs }}" -j 4 --threshold 0 \
             --output-dir evals/results/ci
       - name: Summarize
         run: |

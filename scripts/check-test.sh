@@ -62,7 +62,7 @@ expect escaping-scaffold fail "scaffold_script leaves the case directory" \
 expect missing-scaffold fail "scaffold_script scaffold.sh does not exist" \
   "rm evals/delegated-can-you/scaffold.sh"
 
-expect ungated-ci fail "eval job runs scaffolds for pull requests from forks" \
+expect ungated-ci fail "eval job runs without a manual dispatch" \
   "perl -0pi -e 's/^    if: github.event_name.*\n//m' .github/workflows/evals.yml"
 
 expect loose-grader fail "grader expectations failed" \
