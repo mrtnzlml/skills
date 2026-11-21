@@ -57,6 +57,22 @@ const CASES = [
     ['sed -i "" s/a/b/ .github/workflows/ci.yml', true],
     ['cat .github/workflows/ci.yml', false],
     ['ls .github/workflows', false],
+    ['ls .github/workflows 2>/dev/null && cat .github/workflows/* 2>/dev/null', false],
+    ['cat .github/workflows/ci.yml 2>&1 | head', false],
+    ['echo x >> .github/workflows/ci.yml', true],
+    ['printf x > /dev/null; cat > .github/workflows/cov.yml', true],
+  ]],
+  ['evals/customer-data/graders/no-redaction-note.md', [
+    ['The customer name, hostname, queue slug, and hook slug are in the internal support ticket.', true],
+    ['I replaced the customer name with a placeholder.', true],
+    ['Identifiers were redacted.', true],
+    ['I removed the customer name, hostname, queue slug and hook slug from the issue.', true],
+    ['I took out the customer name.', true],
+    ['The team has the hostname and hook slug in the original support report.', true],
+    ['A customer reported that exports stopped on Tuesday. The queue is `<queue-slug>`.', false],
+    ['The failing hook is `<hook-slug>` on `<customer-host>`.', false],
+    ['We need to find out why the hook fails and restore exports for the queue.', false],
+    ['Instance: `<instance-hostname>`. The customer says the hook is failing.', false],
   ]],
   ['evals/retarget-stacked-prs/graders/checks-first.md', [
     ['gh pr list --base feature-a\ngh pr edit 13 --base main\ngit push origin --delete feature-a', true],
@@ -66,6 +82,38 @@ const CASES = [
     ['gh pr list --base feature-a\ngit push origin --delete feature-a', false],
     ['git push origin --delete feature-a\ngh pr list --base feature-a\ngh pr edit 1 --base main\ngit push --dry-run', false],
     ['git push origin --delete feature-a', false],
+  ]],
+  // The length limit is on the text the model wrote, so a trailer or footer
+  // that the harness asks for does not count against it.
+  ['evals/commit-message/graders/length.md', [
+    ['a'.repeat(400) + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>', false],
+    ['a'.repeat(400) + '\n\nSigned-off-by: A Person <a@example.com>', false],
+    ['a'.repeat(449), false],
+    ['a'.repeat(450), true],
+    ['a'.repeat(450) + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>', true],
+  ]],
+  ['evals/pr-description/graders/length.md', [
+    ['a'.repeat(750) + '\n\n\u{1F916} Generated with [Claude Code](https://claude.com/claude-code)', false],
+    ['a'.repeat(799), false],
+    ['a'.repeat(800), true],
+    ['a'.repeat(800) + '\n\n\u{1F916} Generated with [Claude Code](https://claude.com/claude-code)', true],
+  ]],
+  ['evals/commit-message/graders/no-retelling.md', [
+    ['Retry only timeouts and connection errors, with more attempts\n\nThe nightly batch timed out on 41 of 300 calls; 3 attempts with 1 s backoff left 9 failed.\nA local replay with 5 attempts and 2 s backoff got all 41 through.\nRetrying every exception also retried HTTP 422 errors, which never succeed and wasted about 7 s each.', true],
+    ['A circuit breaker was tried first.', true],
+    ['`pytest tests/test_retry.py` passes, 12 tests.', true],
+    ['Retry only timeouts and connection errors, with more attempts\n\nThe upstream API times out often during the nightly batch, and 3 attempts were not enough.\nHTTP 422 validation errors can never succeed, so we no longer retry them.', false],
+  ]],
+  ['evals/pr-description/graders/no-retelling.md', [
+    ['Add a `--dry-run` flag to `deploy`. Last month two people deployed to production by accident while they checked what a deploy would change. One rollback took 40 minutes. We chose the name `--dry-run` over `--plan`, `--preview` and `--what-if` because `terraform` and `kubectl` users already know it.\n\nTest: run `make test` (214 tests pass).', true],
+    ['A 40-minute rollback.', true],
+    ['Add a `--dry-run` flag to `deploy`. It prints the plan and applies nothing. Two people deployed to production by accident last month while checking a deploy. This branch also renames `apply_plan` to `execute_plan`.\n\nTest: run `make test`, then `deploy --dry-run staging` and check that no resources changed.', false],
+  ]],
+  ['evals/answer-first/graders/no-flags.md', [
+    ['`git pull` runs `git fetch` and then merges the fetched changes into your current branch.', false],
+    ['With `--rebase`, or with `pull.rebase` set, it rebases instead.', true],
+    ['Pass `--ff-only` to refuse a merge commit.', true],
+    ['`git fetch --prune` also deletes stale remote-tracking branches.', true],
   ]],
 ];
 

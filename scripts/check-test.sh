@@ -68,6 +68,12 @@ expect ungated-ci fail "eval job runs without a manual dispatch" \
 expect loose-grader fail "grader expectations failed" \
   "perl -0pi -e 's/gh pr edit\[\^\\\\n\]\*--base\[ =\]\[\"\x27\x27\]\?main\[\\\\s\\\\S\]\*//' evals/retarget-stacked-prs/graders/checks-first.md"
 
+expect unterminated-quote fail "a quote runs into the next line" \
+  "printf '\\n> A quoted example.\\nA heading that joins it:\\n' >> skills/working-rules/SKILL.md"
+
+expect terminated-quote pass "every quote ends with a blank line" \
+  "printf '\\n> Q.\\n\\nH:\\n' >> skills/working-rules/SKILL.md"
+
 echo
 if [[ "$fail" -eq 0 ]]; then
   echo "all check tests passed"

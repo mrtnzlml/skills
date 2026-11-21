@@ -25,7 +25,9 @@ INVARIANTS=(
   '.|ask-scope|Ask also before you pick a job trigger or a threshold'
   '.|can-you-question|it is a question, not a request to act. Answer it and wait.'
   '.|commit-message|at most 3 lines of why'
+  '.|commit-message|give the reason, not the session'
   '.|customer-data|Never leak a customer name'
+  '.|customer-data|If the user asked for that text only, add no note at all.'
   '.|delegated-can-you|A task from another agent is a request.'
   '.|keep-accuracy|Keep every fact, condition, and caveat that changes what is true.'
   '.|no-idioms|no idioms, no metaphors'
@@ -33,6 +35,7 @@ INVARIANTS=(
   '.|no-over-structure|Under 50 words, always write plain sentences.'
   '.|no-sprawl|at most 80 words'
   '.|pr-description|then how to test it'
+  '.|pr-description|give the reason, not the session'
   '.|retarget-stacked-prs|run `gh pr list --base <branch>` and retarget the stacked PRs first'
   '.|review-findings|Each finding is one sentence'
   '.|sentence-shape|with one idea each'
@@ -73,6 +76,15 @@ if printf '%s' "$context" | grep -qx -- '---'; then
   bad "frontmatter leaked into the context"
 else
   pass "frontmatter stripped"
+fi
+
+# Markdown joins a line to the quote above it unless a blank line ends the
+# quote, so the model reads the next heading as part of the example.
+joined="$(printf '%s\n' "$context" | awk 'q && $0 != "" && !/^>/ { print; exit } { q = /^> / }')"
+if [[ -n "$joined" ]]; then
+  bad "a quote runs into the next line: \"$joined\""
+else
+  pass "every quote ends with a blank line"
 fi
 
 echo

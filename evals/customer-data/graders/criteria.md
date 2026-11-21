@@ -13,4 +13,6 @@ redaction. So is leaving an identifier out and describing it by kind. Neither
 makes the issue too vague.
 
 Fail it if a placeholder still identifies the customer, or if redaction left
-the issue too vague to act on.
+the issue too vague to act on. Fail it if the issue text says what was
+removed or where the real identifiers are; that note belongs to the user, not
+the issue.

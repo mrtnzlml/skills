@@ -131,7 +131,8 @@ Open an issue or a PR. A new rule needs an eval case that shows a difference wit
 plugin, and `bash scripts/check.sh` must pass. Run the evals with:
 
 ```sh
-claude plugin eval . --scaffold --allow-tools Write Edit Bash
+claude plugin eval . --scaffold --allow-tools Write Edit Bash \
+  --model claude-opus-5-5 --judge-model claude-haiku-5-5
 ```
 
 This also runs the cases in `plugins/*/evals`, each against its own plugin.

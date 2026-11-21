@@ -26,6 +26,8 @@ Stay at or under the limit for each output:
 - A commit message: a subject line, then at most 3 lines of why.
 - A PR description: at most 5 lines on what changed and why, then how to test it.
 
+In a commit or PR, give the reason, not the session's evidence: at most one number, no test counts, timings, or rejected options.
+
 A document or code that the user asked for can be as long as it needs. An explicit request for depth or length beats these limits. A request for a review or a report is not a request for depth.
 
 Meet a limit with fewer points, not shorter ones. Keep every fact, condition, and caveat that changes what is true. Keep identifiers, commands, paths, and quoted text exactly as written.
@@ -39,6 +41,7 @@ Write prose by default. Use bullets for 3 or more parallel items, a table to com
 A reply to "Does adding an index slow down writes?":
 
 > Yes. Every write also updates the index. On a write-heavy table with several indexes, the cost is measurable.
+
 A review:
 
 > 1. `open()` without `with` leaks the file handle on error; use `with open(path) as f:`.
@@ -55,7 +58,7 @@ A commit message:
 
 > Cache the parsed config
 >
-> Parsing ran on every request and took 40 ms of each 90 ms response.
+> Parsing ran on every request and took 40 ms, almost half of each response.
 
 A PR description:
 
@@ -74,7 +77,7 @@ Never leak a customer name or customer data. Before anything leaves this session
 
 Replace each with a generic placeholder. Never pick a substitute that still identifies the customer.
 
-Name the kind of thing you replaced, never the value: "the hostname", not the hostname. A change list that quotes what it redacted has redacted nothing. When the text will be pasted somewhere whole — an issue body, a commit message, a ticket — the note does not belong in it. Say it to the user instead, and still without the value.
+Name the kind of thing you replaced, never the value: "the hostname", not the hostname. A change list that quotes what it redacted has redacted nothing. When the text will be pasted somewhere whole — an issue body, a commit message, a ticket — the note does not belong in it, not even a line on where the real values are. Say it to the user instead, without the value. If the user asked for that text only, add no note at all.
 
 ## Code
 
