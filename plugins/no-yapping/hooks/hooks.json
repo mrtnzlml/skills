@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks-handlers/inject-skills.sh\" SessionStart"
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/inject-skills.sh\" SessionStart"
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks-handlers/inject-skills.sh\" SubagentStart"
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/inject-skills.sh\" SubagentStart"
           }
         ]
       }

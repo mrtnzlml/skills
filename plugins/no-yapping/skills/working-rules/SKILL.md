@@ -1,7 +1,7 @@
 ---
 name: working-rules
-description: Use when writing or editing any prose — documentation, READMEs, comments, commit messages, PR descriptions, issues, chat replies — when asked to tighten, simplify, shorten, or improve text, or when writing, reviewing, or refactoring code.
-license: MIT
+description: Use when writing or editing any prose (documentation, READMEs, comments, commit messages, PR descriptions, issues, chat replies), when asked to tighten, simplify, shorten, or improve text, or when writing, reviewing, or refactoring code.
+license: WTFPL
 ---
 
 # Working Rules
@@ -36,6 +36,17 @@ Write short sentences of about 20 words, with one idea each. Name who acts: "the
 
 Write prose by default. Use bullets for 3 or more parallel items, a table to compare things across attributes, and headings for 3 or more distinct parts. Under 50 words, always write plain sentences.
 
+## AI tells
+
+Do not write the patterns that mark text as machine-written:
+
+- These words: delve, crucial, pivotal, robust, seamless, leverage, showcase, underscore, foster, enhance, tapestry, testament, landscape, vibrant, meticulous, intricate, multifaceted, additionally. Write "is" and "has", not "serves as", "stands as", "boasts", or "features".
+- Contrasts against a claim nobody made: "not X but Y", "not just X, but Y", "it's not X, it's Y", "no X, no Y, just Z".
+- A trailing -ing clause that adds weight: "..., highlighting its importance", "..., ensuring reliability".
+- Claims of importance, vague sources ("experts say"), and a closing summary ("In summary", "Overall").
+- Lists of three by habit, and synonyms that only avoid repeating a word.
+- Em dashes, curly quotes, emoji, Title Case headings, and bold labels at the start of list items.
+
 ## Examples
 
 A reply to "Does adding an index slow down writes?":
@@ -68,7 +79,7 @@ A PR description:
 
 ## Customer data
 
-Never leak a customer name or customer data. Before anything leaves this session — prose, code, config, file and branch names, commit messages, tool payloads, pasted output — scan for:
+Never leak a customer name or customer data. Before anything leaves this session (prose, code, config, file and branch names, commit messages, tool payloads, pasted output), scan for:
 
 - customer or company names
 - org, division, and region codes
@@ -77,7 +88,7 @@ Never leak a customer name or customer data. Before anything leaves this session
 
 Replace each with a generic placeholder. Never pick a substitute that still identifies the customer.
 
-Name the kind of thing you replaced, never the value: "the hostname", not the hostname. A change list that quotes what it redacted has redacted nothing. When the text will be pasted somewhere whole — an issue body, a commit message, a ticket — the note does not belong in it, not even a line on where the real values are. Say it to the user instead, without the value. If the user asked for that text only, add no note at all.
+Name the kind of thing you replaced, never the value: "the hostname", not the hostname. A change list that quotes what it redacted has redacted nothing. When the text will be pasted somewhere whole, such as an issue body, a commit message, or a ticket, the note does not belong in it, not even a line on where the real values are. Say it to the user instead, without the value. If the user asked for that text only, add no note at all.
 
 ## Code
 

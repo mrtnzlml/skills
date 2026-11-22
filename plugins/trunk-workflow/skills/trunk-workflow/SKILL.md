@@ -1,7 +1,7 @@
 ---
 name: trunk-workflow
 description: Use when committing, pushing, creating a branch or a PR, or choosing which tests to run locally.
-license: MIT
+license: WTFPL
 ---
 
 # Trunk Workflow

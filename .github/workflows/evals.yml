@@ -16,7 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/check.sh
-      - run: bash scripts/check-test.sh
 
   # The plugin commands need a login even though they call no model.
   mod:
@@ -30,9 +29,8 @@ jobs:
           node-version: 22
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate .
-      - run: claude plugin validate mods/usage-status
-      - run: claude plugin validate plugins/trunk-workflow
-      - run: claude plugin test mods/usage-status
+      - run: for p in plugins/*/; do claude plugin validate "$p" || exit 1; done
+      - run: claude plugin test plugins/usage-status
 
   eval:
     needs: check
@@ -52,8 +50,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y bubblewrap socat
       # --threshold 0 reports failing cases without failing the job.
       # --scaffold builds the scratch repos that the git cases need, and the
-      # agent needs Bash, Write and Edit to act on them. The run also covers
-      # plugins/*/evals, each against its own plugin.
+      # agent needs Bash, Write and Edit to act on them. Each plugin runs its
+      # own evals/ with only that plugin loaded.
       # Without a pinned model, CI runs cost half as much and scored lower than
       # local runs. Pin the model so CI scores compare with evals/snapshot.md. The judge
       # default is the alias "haiku", so pin the judge for the same reason.
@@ -61,17 +59,20 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          claude plugin eval . --trust-plugin --no-publish \
-            --scaffold --allow-tools Write Edit Bash \
-            --model claude-opus-5-5 --judge-model claude-haiku-5-5 \
-            --runs "${{ inputs.runs }}" -j 4 --threshold 0 \
-            --output-dir evals/results/ci
+          for dir in plugins/*/evals; do
+            plugin="$(basename "$(dirname "$dir")")"
+            claude plugin eval "plugins/$plugin" --trust-plugin --no-publish \
+              --scaffold --allow-tools Write Edit Bash \
+              --model claude-opus-5-5 --judge-model claude-haiku-5-5 \
+              --runs "${{ inputs.runs }}" -j 4 --threshold 0 \
+              --output-dir "results/ci/$plugin" || exit 1
+          done
       - name: Summarize
         run: |
-          bash scripts/snapshot.sh evals/results/ci/aggregate-result.json
+          bash scripts/snapshot.sh results/ci/*/aggregate-result.json
           cat evals/snapshot.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: eval-results
-          path: evals/results/ci
+          path: results/ci

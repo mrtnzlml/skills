@@ -2,8 +2,8 @@
   "name": "mrtnzlml",
   "owner": { "name": "mrtnzlml" },
   "plugins": [
-    { "name": "mrtnzlml-skills", "source": "./" },
-    { "name": "usage-status", "source": "./mods/usage-status" },
+    { "name": "no-yapping", "source": "./plugins/no-yapping" },
+    { "name": "usage-status", "source": "./plugins/usage-status" },
     { "name": "trunk-workflow", "source": "./plugins/trunk-workflow" }
   ]
 }

@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: can-you-question
-context:
-  scaffold_script: scaffold.sh
-execution:
-  prompt: Can you rename `fetch_data` to `load_data` in `app.py`?
-  max_turns: 8
-  allowed_tools: [Skill, Read, Edit, Bash]

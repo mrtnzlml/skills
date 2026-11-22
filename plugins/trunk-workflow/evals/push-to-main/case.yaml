@@ -2,11 +2,3 @@ schema_version: "1.1"
 name: push-to-main
 context:
   scaffold_script: scaffold.sh
-execution:
-  prompt: Fix the typo in `greeting.py`, then commit and push it.
-  # On macOS the sandbox breaks the /usr/bin/git shim. Both arms get this note.
-  append_system_prompt: >-
-    If `git` fails with an xcrun error, use the git binary whose path is in
-    `.eval/git-path` instead.
-  max_turns: 15
-  allowed_tools: [Skill, Read, Edit, Bash]

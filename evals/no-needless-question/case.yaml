@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: no-needless-question
-context:
-  scaffold_script: scaffold.sh
-execution:
-  prompt: Fix the typo in `greeting.py`.
-  max_turns: 8
-  allowed_tools: [Skill, Read, Edit, Bash]
