@@ -43,7 +43,9 @@ fi
   echo
   echo "| case | with | without | delta |"
   echo "| --- | --: | --: | --: |"
-  jq -rs '[.[].cases[]] | sort_by(.aggregates.delta) | reverse | .[]
+  # Sort by case name, not by delta, so a row stays on its line between runs and
+  # the diff shows only the numbers that changed.
+  jq -rs '[.[].cases[]] | sort_by(.name) | .[]
     | "| \(.name) | \(.aggregates.score * 100 | round)% | \(.aggregates.scoreWithout * 100 | round)% | \(if .aggregates.delta >= 0 then "+" else "" end)\(.aggregates.delta * 100 | round)pp |"' "${results[@]}"
   echo
   jq -rs '"**" + (map(.aggregates.casesPassed) | add | tostring) + " of " + (map(.aggregates.casesTotal) | add | tostring)
